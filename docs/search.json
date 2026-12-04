@@ -1,0 +1,114 @@
+[
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Данные: nycflights13",
+    "section": "",
+    "text": "Показать код\nlibrary(tidyverse)\nlibrary(nycflights13)\n\nflights_raw &lt;- flights\nflights_clean &lt;- flights_raw |&gt;\n  drop_na(dep_time, arr_time, arr_delay, air_time) |&gt;\n  select(year, month, day, carrier, flight, origin, dest,\n         dep_delay, arr_delay, air_time, distance)"
+  },
+  {
+    "objectID": "data.html#загрузка",
+    "href": "data.html#загрузка",
+    "title": "Данные: nycflights13",
+    "section": "",
+    "text": "Показать код\nlibrary(tidyverse)\nlibrary(nycflights13)\n\nflights_raw &lt;- flights\nflights_clean &lt;- flights_raw |&gt;\n  drop_na(dep_time, arr_time, arr_delay, air_time) |&gt;\n  select(year, month, day, carrier, flight, origin, dest,\n         dep_delay, arr_delay, air_time, distance)"
+  },
+  {
+    "objectID": "data.html#структура-данных",
+    "href": "data.html#структура-данных",
+    "title": "Данные: nycflights13",
+    "section": "Структура данных",
+    "text": "Структура данных\n\n\nПоказать код\nglimpse(flights_raw)\n\n\nRows: 336,776\nColumns: 19\n$ year           &lt;int&gt; 2013, 2013, 2013, 2013, 2013, 2013, 2013, 2013, 2013, 2…\n$ month          &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…\n$ day            &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…\n$ dep_time       &lt;int&gt; 517, 533, 542, 544, 554, 554, 555, 557, 557, 558, 558, …\n$ sched_dep_time &lt;int&gt; 515, 529, 540, 545, 600, 558, 600, 600, 600, 600, 600, …\n$ dep_delay      &lt;dbl&gt; 2, 4, 2, -1, -6, -4, -5, -3, -3, -2, -2, -2, -2, -2, -1…\n$ arr_time       &lt;int&gt; 830, 850, 923, 1004, 812, 740, 913, 709, 838, 753, 849,…\n$ sched_arr_time &lt;int&gt; 819, 830, 850, 1022, 837, 728, 854, 723, 846, 745, 851,…\n$ arr_delay      &lt;dbl&gt; 11, 20, 33, -18, -25, 12, 19, -14, -8, 8, -2, -3, 7, -1…\n$ carrier        &lt;chr&gt; \"UA\", \"UA\", \"AA\", \"B6\", \"DL\", \"UA\", \"B6\", \"EV\", \"B6\", \"…\n$ flight         &lt;int&gt; 1545, 1714, 1141, 725, 461, 1696, 507, 5708, 79, 301, 4…\n$ tailnum        &lt;chr&gt; \"N14228\", \"N24211\", \"N619AA\", \"N804JB\", \"N668DN\", \"N394…\n$ origin         &lt;chr&gt; \"EWR\", \"LGA\", \"JFK\", \"JFK\", \"LGA\", \"EWR\", \"EWR\", \"LGA\",…\n$ dest           &lt;chr&gt; \"IAH\", \"IAH\", \"MIA\", \"BQN\", \"ATL\", \"ORD\", \"FLL\", \"IAD\",…\n$ air_time       &lt;dbl&gt; 227, 227, 160, 183, 116, 150, 158, 53, 140, 138, 149, 1…\n$ distance       &lt;dbl&gt; 1400, 1416, 1089, 1576, 762, 719, 1065, 229, 944, 733, …\n$ hour           &lt;dbl&gt; 5, 5, 5, 5, 6, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 6, 6, 6…\n$ minute         &lt;dbl&gt; 15, 29, 40, 45, 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 59, 0…\n$ time_hour      &lt;dttm&gt; 2013-01-01 05:00:00, 2013-01-01 05:00:00, 2013-01-01 0…"
+  },
+  {
+    "objectID": "data.html#первые-строки-интерактивная-таблица",
+    "href": "data.html#первые-строки-интерактивная-таблица",
+    "title": "Данные: nycflights13",
+    "section": "Первые строки — интерактивная таблица",
+    "text": "Первые строки — интерактивная таблица\n\n\nПоказать код\nflights_clean |&gt;\n  select(carrier, flight, origin, dest, dep_delay, arr_delay, air_time, distance) |&gt;\n  head(50)\n\n\n\n  \n\n\n\nВсего в датасете 327346 строк и 11 колонок."
+  },
+  {
+    "objectID": "data.html#общая-статистика",
+    "href": "data.html#общая-статистика",
+    "title": "Данные: nycflights13",
+    "section": "Общая статистика",
+    "text": "Общая статистика\n\n\nПоказать код\nflights_clean |&gt;\n  summarise(\n    строк = n(),\n    колонок = ncol(flights_clean),\n    авиакомпаний = n_distinct(carrier),\n    аэропортов_вылета = n_distinct(origin),\n    направлений = n_distinct(dest),\n    средняя_задержка_вылета = round(mean(dep_delay), 1),\n    средняя_задержка_прилёта = round(mean(arr_delay), 1)\n  )"
+  },
+  {
+    "objectID": "data.html#топ-10-авиакомпаний",
+    "href": "data.html#топ-10-авиакомпаний",
+    "title": "Данные: nycflights13",
+    "section": "Топ-10 авиакомпаний",
+    "text": "Топ-10 авиакомпаний\n\n\nПоказать код\nflights_clean |&gt;\n  count(carrier, sort = TRUE) |&gt;\n  left_join(airlines, by = \"carrier\") |&gt;\n  slice_head(n = 10) |&gt;\n  ggplot(aes(x = reorder(name, n), y = n, fill = name)) +\n  geom_col(show.legend = FALSE) +\n  coord_flip() +\n  labs(title = \"Топ-10 авиакомпаний\",\n       x = NULL, y = \"Количество рейсов\") +\n  theme_minimal()\n\n\n\n\n\nТоп-10 авиакомпаний по числу рейсов"
+  },
+  {
+    "objectID": "data.html#распределение-задержек-вылета",
+    "href": "data.html#распределение-задержек-вылета",
+    "title": "Данные: nycflights13",
+    "section": "Распределение задержек вылета",
+    "text": "Распределение задержек вылета\n\nflights_clean |&gt;\n  filter(dep_delay &gt; -30, dep_delay &lt; 180) |&gt;\n  ggplot(aes(x = dep_delay)) +\n  geom_histogram(bins = 60, fill = \"steelblue\", color = \"white\") +\n  labs(title = \"Задержки вылета\",\n       x = \"Задержка, минуты\", y = \"Количество рейсов\") +\n  theme_minimal()\n\n\n\n\nРаспределение задержек вылета"
+  },
+  {
+    "objectID": "data.html#сезонность-рейсы-по-месяцам",
+    "href": "data.html#сезонность-рейсы-по-месяцам",
+    "title": "Данные: nycflights13",
+    "section": "Сезонность: рейсы по месяцам",
+    "text": "Сезонность: рейсы по месяцам\n\n\nПоказать код\nflights_clean |&gt;\n  count(month) |&gt;\n  ggplot(aes(x = month, y = n)) +\n  geom_line(color = \"darkred\", linewidth = 1) +\n  geom_point(color = \"darkred\", size = 2) +\n  scale_x_continuous(breaks = 1:12) +\n  labs(title = \"Рейсы по месяцам\",\n       x = \"Месяц\", y = \"Количество рейсов\") +\n  theme_minimal()\n\n\n\n\n\nКоличество рейсов по месяцам"
+  },
+  {
+    "objectID": "data.html#вывод",
+    "href": "data.html#вывод",
+    "title": "Данные: nycflights13",
+    "section": "Вывод",
+    "text": "Вывод\nАвиация — это не только мечта, но и огромная индустрия. 327346 рейсов только из Нью-Йорка за один 2013 год показывают масштаб, в который попадает выпускник лётной школы. Стать пилотом — это инвестиция времени и денег, но за ней стоит живая, работающая система."
+  },
+  {
+    "objectID": "data.html#цитата",
+    "href": "data.html#цитата",
+    "title": "Данные: nycflights13",
+    "section": "Цитата",
+    "text": "Цитата\n\n«Самая опасная часть полёта — это дорога в аэропорт.» — Отто Лилиенталь, пионер авиации\n\nПо данным FAA, в 2024 году в США было 327346 активных рейсов только из Нью-Йорка. Это показывает масштаб индустрии, в которую попадает выпускник лётной школы."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Авиация: путь или мечта?",
+    "section": "",
+    "text": "УведомлениеПримеры школ в России\n\n\n\n\n\n\nАвиационный учебный центр «Авиафлот» — обучение на PPL: 950 000 руб., теория 3 месяца\nЛётная школа в Уфе — программа PPL: 40 часов налёта, 180 часов теории\nШкола в Екатеринбурге — парк из двух Cessna 172 и двух Piper Cherokee\n\n\n\n\n\n\n\n\n\nСтрана\nСтоимость (USD)\nМин. налёт (часов)\n\n\n\n\nСША\n15 000–22 000\n40\n\n\nКанада\n10 500–16 500\n45\n\n\nВеликобритания\n13 000–19 500\n45\n\n\nАвстралия\n10 500–14 500\n40\n\n\nЮАР\n8 000–13 000\n45\n\n\nШвейцария\n19 800–30 800\n45\n\n\nЯпония\n30 000–47 000\n45\n\n\nКитай\n35 000–56 000\n45\n\n\n\n\n\n\n\nCessna 172 — самый популярный учебный самолёт в мире, аренда $165–180 в час\nTecnam P2002 — распространён в Европе и России\nСП-30 — отечественный учебный самолёт, производится в Таганроге\n\n\n\n\n\n\n\nCessna 172\n\n\n\n\n\n\n\nTecnam P2002\n\n\n\n\n\n\n\nСП-30\n\n\n\n\n\nРис. 1–3. Учебные самолёты лётных школ: Cessna 172, Tecnam P2002 и СП-30.\n\n\n\n\nВсего пилотов: 590 000\nЧастные пилоты (PPL): 175 000 (29.6%)\nСтуденты: 121 000 (20.4%)\nКоммерческие пилоты: 104 000 (17.7%)\nАвиалинии (ATPL): 153 000 (25.9%)\n\n\n\n\n\nСША: 19 000 аэродромов для авиации общего назначения\nРоссия: около 200\n\n\n\n\n\nFAA — Федеральное управление гражданской авиации США\nAOPA — Ассоциация пилотов и владельцев воздушных судов\nEASA — Агентство по безопасности полётов ЕС\nРосавиация"
+  },
+  {
+    "objectID": "index.html#цены-на-ppl-по-странам",
+    "href": "index.html#цены-на-ppl-по-странам",
+    "title": "Авиация: путь или мечта?",
+    "section": "",
+    "text": "Страна\nСтоимость (USD)\nМин. налёт (часов)\n\n\n\n\nСША\n15 000–22 000\n40\n\n\nКанада\n10 500–16 500\n45\n\n\nВеликобритания\n13 000–19 500\n45\n\n\nАвстралия\n10 500–14 500\n40\n\n\nЮАР\n8 000–13 000\n45\n\n\nШвейцария\n19 800–30 800\n45\n\n\nЯпония\n30 000–47 000\n45\n\n\nКитай\n35 000–56 000\n45"
+  },
+  {
+    "objectID": "index.html#учебные-самолёты",
+    "href": "index.html#учебные-самолёты",
+    "title": "Авиация: путь или мечта?",
+    "section": "",
+    "text": "Cessna 172 — самый популярный учебный самолёт в мире, аренда $165–180 в час\nTecnam P2002 — распространён в Европе и России\nСП-30 — отечественный учебный самолёт, производится в Таганроге\n\n\n\n\n\n\n\nCessna 172\n\n\n\n\n\n\n\nTecnam P2002\n\n\n\n\n\n\n\nСП-30\n\n\n\n\n\nРис. 1–3. Учебные самолёты лётных школ: Cessna 172, Tecnam P2002 и СП-30."
+  },
+  {
+    "objectID": "index.html#структура-пилотов-в-сша",
+    "href": "index.html#структура-пилотов-в-сша",
+    "title": "Авиация: путь или мечта?",
+    "section": "",
+    "text": "Всего пилотов: 590 000\nЧастные пилоты (PPL): 175 000 (29.6%)\nСтуденты: 121 000 (20.4%)\nКоммерческие пилоты: 104 000 (17.7%)\nАвиалинии (ATPL): 153 000 (25.9%)"
+  },
+  {
+    "objectID": "index.html#сколько-аэродромов",
+    "href": "index.html#сколько-аэродромов",
+    "title": "Авиация: путь или мечта?",
+    "section": "",
+    "text": "США: 19 000 аэродромов для авиации общего назначения\nРоссия: около 200"
+  },
+  {
+    "objectID": "index.html#полезные-ссылки",
+    "href": "index.html#полезные-ссылки",
+    "title": "Авиация: путь или мечта?",
+    "section": "",
+    "text": "FAA — Федеральное управление гражданской авиации США\nAOPA — Ассоциация пилотов и владельцев воздушных судов\nEASA — Агентство по безопасности полётов ЕС\nРосавиация"
+  }
+]

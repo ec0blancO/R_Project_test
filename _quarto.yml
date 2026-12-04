@@ -7,9 +7,38 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Главная
+        text: Частные лётные школы
+      - href: data.qmd
+        text: Данные (nycflights13)
+
+lang: ru
 
 format:
   html:
-    theme: cosmo
     toc: true
+    toc-depth: 3
+    toc-location: left
+    toc-title: "Содержание"
+    number-sections: false
+    theme:
+      light: cosmo
+    highlight-style: github
+    code-fold: true
+    code-summary: "Показать код"
+    code-copy: true
+    code-overflow: wrap
+    embed-resources: true
+    fig-width: 8
+    fig-height: 5
+    fig-align: center
+    fig-cap-location: bottom
+    df-print: paged
+    smooth-scroll: true
+    link-external-newwindow: true
+    back-to-top-navigation: true
+    anchor-sections: true
+
+execute:
+  echo: true
+  warning: false
+  message: false

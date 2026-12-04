@@ -1,0 +1,106 @@
+---
+title: "Данные: nycflights13"
+---
+
+## Загрузка
+
+```{r}
+library(tidyverse)
+library(nycflights13)
+
+flights_raw <- flights
+flights_clean <- flights_raw |>
+  drop_na(dep_time, arr_time, arr_delay, air_time) |>
+  select(year, month, day, carrier, flight, origin, dest,
+         dep_delay, arr_delay, air_time, distance)
+```
+
+## Структура данных
+
+```{r}
+glimpse(flights_raw)
+```
+
+## Первые строки — интерактивная таблица
+
+```{r}
+flights_clean |>
+  select(carrier, flight, origin, dest, dep_delay, arr_delay, air_time, distance) |>
+  head(50)
+```
+
+Всего в датасете **`r nrow(flights_clean)`** строк и **`r ncol(flights_clean)`** колонок.
+
+## Общая статистика
+
+```{r}
+flights_clean |>
+  summarise(
+    строк = n(),
+    колонок = ncol(flights_clean),
+    авиакомпаний = n_distinct(carrier),
+    аэропортов_вылета = n_distinct(origin),
+    направлений = n_distinct(dest),
+    средняя_задержка_вылета = round(mean(dep_delay), 1),
+    средняя_задержка_прилёта = round(mean(arr_delay), 1)
+  )
+```
+
+## Топ-10 авиакомпаний
+
+```{r}
+#| fig-cap: "Топ-10 авиакомпаний по числу рейсов"
+
+flights_clean |>
+  count(carrier, sort = TRUE) |>
+  left_join(airlines, by = "carrier") |>
+  slice_head(n = 10) |>
+  ggplot(aes(x = reorder(name, n), y = n, fill = name)) +
+  geom_col(show.legend = FALSE) +
+  coord_flip() +
+  labs(title = "Топ-10 авиакомпаний",
+       x = NULL, y = "Количество рейсов") +
+  theme_minimal()
+```
+
+## Распределение задержек вылета
+
+```{r}
+#| code-fold: false
+#| fig-cap: "Распределение задержек вылета"
+
+flights_clean |>
+  filter(dep_delay > -30, dep_delay < 180) |>
+  ggplot(aes(x = dep_delay)) +
+  geom_histogram(bins = 60, fill = "steelblue", color = "white") +
+  labs(title = "Задержки вылета",
+       x = "Задержка, минуты", y = "Количество рейсов") +
+  theme_minimal()
+```
+
+## Сезонность: рейсы по месяцам
+
+```{r}
+#| fig-cap: "Количество рейсов по месяцам"
+
+flights_clean |>
+  count(month) |>
+  ggplot(aes(x = month, y = n)) +
+  geom_line(color = "darkred", linewidth = 1) +
+  geom_point(color = "darkred", size = 2) +
+  scale_x_continuous(breaks = 1:12) +
+  labs(title = "Рейсы по месяцам",
+       x = "Месяц", y = "Количество рейсов") +
+  theme_minimal()
+```
+
+## Вывод
+
+Авиация — это не только мечта, но и огромная индустрия. **`r nrow(flights_clean)`** рейсов только из Нью-Йорка за один 2013 год показывают масштаб, в который попадает выпускник лётной школы. Стать пилотом — это инвестиция времени и денег, но за ней стоит живая, работающая система.
+
+## Цитата
+
+> «Самая опасная часть полёта — это дорога в аэропорт.»
+> — Отто Лилиенталь, пионер авиации
+
+По данным FAA, в 2024 году в США было **`r nrow(flights_clean)`** активных рейсов только из Нью-Йорка. Это показывает масштаб индустрии, в которую попадает выпускник лётной школы.

@@ -1,0 +1,15 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Авиация: путь или мечта?"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Главная
+
+format:
+  html:
+    theme: cosmo
+    toc: true
